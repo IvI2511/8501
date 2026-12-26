@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>USB 01</title>
+<style>
+  html,body {margin:0; background:#010905; color-scheme:dark}
+  body #usb-lluvia .display {width:100%; height:100vh; height:100dvh; min-height:340px; max-height:none; border-radius:0}
+  body #usb-lluvia .buttons {position:absolute; inset:auto max(14px,2.4vw) max(14px,2.4vh) auto; z-index:4; margin:0}
+  body #usb-lluvia button {font:600 14px/1 Consolas,monospace; padding:12px 16px; min-height:44px; border:1px solid #4ded9155; background:#03140fdf; color:#c6ffda; border-radius:4px; cursor:pointer}
+  body #usb-lluvia button:hover,body #usb-lluvia button:focus-visible {color:#041008; background:#95ffb8}
+  body #usb-lluvia .buttons button:focus-visible {outline:2px solid #e1ffef; outline-offset:3px}
+  @media (max-height:530px) and (min-width:520px){body #usb-lluvia .frame{transform:scale(.77)}}
+</style>
+</head>
+<body>
+<!-- comienzo de la escena -->
+<section id="usb-lluvia" lang="es-AR" aria-label="Lluvia de caracteres y broma de los chistes de papá">
+  <style>
+    #usb-lluvia {
+      --tinta:color-mix(in srgb,#010904 98%,var(--background,#010904));
+      --fosforo:color-mix(in srgb,#50ff83 92%,var(--green,#4eff8a));
+      --claro:color-mix(in srgb,#e6ffed 96%,var(--foreground,#e9fffb));
+      --sec:color-mix(in srgb,var(--claro) 77%,var(--fosforo));
+      position:relative; width:100%; box-sizing:border-box
+    }
+    #usb-lluvia * {box-sizing:border-box}
+    #usb-lluvia .display {
+      background:var(--tinta); color:var(--fosforo);
+      position:relative; isolation:isolate; overflow:hidden; container-type:size;
+      aspect-ratio:16/10; min-height:410px; max-height:590px; border-radius:10px;
+      font-family:"Cascadia Mono","Cascadia Code",Consolas,"Courier New",monospace
+    }
+    #usb-lluvia .rain, #usb-lluvia .shade, #usb-lluvia .glass {position:absolute; inset:0; display:block; width:100%;height:100%;pointer-events:none}
+    #usb-lluvia .shade {
+      background:radial-gradient(ellipse at center,transparent 49%,#00150a30 68%,#000802bc 100%),
+        linear-gradient(to bottom,#00090380,transparent 24%,transparent 78%,#000904a8);
+    }
+    #usb-lluvia .shade::after {
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(ellipse 54% 62% at 50% 50%,#000702fd 13%,#000903ed 40%,#000901a8 60%,transparent 94%);
+      opacity:.82; transition:opacity .5s
+    }
+    #usb-lluvia .display[data-scene="0"] .shade::after {opacity:.28}
+    #usb-lluvia .display[data-scene="4"] .shade::after,
+    #usb-lluvia .display[data-scene="5"] .shade::after {opacity:1}
+    #usb-lluvia .glass {
+      z-index:2; background:repeating-linear-gradient(0deg,transparent,transparent 2px,#00110632 2px,#00110632 3px);
+      box-shadow:inset 0 0 9cqmin #00080480
+    }
+    #usb-lluvia .marker {position:absolute; top:clamp(18px,4cqh,44px); left:clamp(18px,3.4cqw,66px);display:flex;gap:10px;align-items:center;font-size:clamp(12px,1.7cqmin,20px);letter-spacing:.14em;color:var(--sec);text-shadow:0 0 8px #003816,0 1px 3px #000}
+    #usb-lluvia .marker svg{width:1.35em;height:1.35em;fill:var(--fosforo)}
+    #usb-lluvia .marker span{opacity:.8}
+    #usb-lluvia .frame {position:absolute;inset:0;display:grid;place-items:center;padding:0 4cqw;text-align:center;user-select:none}
+    #usb-lluvia .frame [hidden],#usb-lluvia button[hidden] {display:none!important}
+    #usb-lluvia .scene {
+      display:flex;flex-direction:column; align-items:center; justify-content:center; gap:clamp(10px,2.6cqmin,30px);
+      max-width:100%; width:100%; animation:usb-entrada .32s ease-out both
+    }
+    #usb-lluvia .label {font-size:clamp(12px,min(2.7cqmin,3.6cqw),27px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.35;color:var(--fosforo)}
+    #usb-lluvia .frame h2, #usb-lluvia .frame p {color:inherit; margin:0; padding:0; text-shadow:0 0 1em #000,0 2px 3px #000}
+    #usb-lluvia .frame h2 {font:900 clamp(26px,min(8.8cqmin,9.3cqw),100px)/1.08 "Cascadia Mono",Consolas,monospace;letter-spacing:-.055em;color:var(--claro);text-wrap:balance}
+    #usb-lluvia .frame p {line-height:1.38; color:var(--sec);font-family:Consolas,monospace;font-weight:500; font-size:clamp(15px,min(3.5cqmin,4.5cqw),33px);max-width:39ch;text-wrap:balance}
+    #usb-lluvia .frame p strong {color:var(--fosforo);font-weight:700}
+    #usb-lluvia .frame .port {color:var(--claro);font-size:clamp(21px,min(7cqmin,8.1cqw),75px);letter-spacing:-.04em}
+    #usb-lluvia .port::after {content:"";display:inline-block;width:.46em;height:.82em;background:var(--fosforo);margin-left:.22em;vertical-align:-.05em;animation:usb-cursor 1.1s steps(1,end) infinite}
+    #usb-lluvia .digits {display:block; width:min(72cqw,88cqmin);height:auto; filter:drop-shadow(0 0 1.6cqmin #25ff6440);image-rendering:pixelated}
+    #usb-lluvia .meter {width:min(67cqw,76cqmin);height:clamp(5px,1.1cqmin,11px);background:#123421;mask-image:repeating-linear-gradient(90deg,#000 0 2%,transparent 2% 2.6%)}
+    #usb-lluvia .meter i {display:block;height:100%;width:100%;transform-origin:left;background:var(--fosforo)}
+    #usb-lluvia .face {width:clamp(94px,26cqmin,240px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 16px #3aff6445)}
+    #usb-lluvia [data-scene="4"] .face {animation:usb-salto .42s cubic-bezier(.15,.82,.26,1.18) both}
+    #usb-lluvia [data-scene="5"] .face {width:clamp(66px,16cqmin,145px)}
+    #usb-lluvia .buttons {display:flex;align-items:center;justify-content:end;gap:8px;margin-top:10px}
+    #usb-lluvia .display[data-paused] * {animation-play-state:paused!important}
+    @keyframes usb-entrada {from {opacity:.4; transform:translateY(5px)} to {opacity:1;transform:none}}
+    @keyframes usb-cursor {0%,60% {opacity:1} 61%,100% {opacity:0}}
+    @keyframes usb-salto {from{transform:scale(2.2) translateY(8%)} to{transform:none}}
+    @container (max-width:520px) {
+      #usb-lluvia .shade::after{inset:-15% -35%}
+      #usb-lluvia .frame p{max-width:29ch}
+      #usb-lluvia .scene {gap:13px}
+      #usb-lluvia .label {letter-spacing:.09em}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #usb-lluvia .display *, #usb-lluvia .display *::after {animation:none!important;transition:none!important}
+    }
+  </style>
+  <div class="display" data-scene="0">
+    <canvas class="rain" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="marker" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 0l4 6h-3v6l4-3V6h5v5h-3l-6 4v3.2a3 3 0 1 1-2 0V16l-6-4V9.8a2.5 2.5 0 1 1 2 0V11l4 2.6V6H8z"/></svg>
+      <b>USB</b><span>/ 01</span>
+    </div>
+    <div class="frame" role="status" aria-live="polite" aria-atomic="true">
+      <div class="scene" data-part="signal">
+        <h2 class="port">USB DETECTADO</h2>
+      </div>
+      <div class="scene" data-part="numbers" hidden>
+        <span class="label" data-label>Chistes de papá</span>
+        <canvas class="digits" width="460" height="111" aria-hidden="true"></canvas>
+        <div class="meter" aria-hidden="true"><i></i></div>
+        <p data-status>Contando chistes…</p>
+      </div>
+      <div class="scene" data-part="punchline" hidden>
+        <canvas class="face" width="31" height="26" aria-hidden="true"></canvas>
+        <h2>QUEDARON 3.</h2>
+        <p>Y esos ya los contaste, pa.</p>
+      </div>
+      <div class="scene" data-part="end" hidden>
+        <canvas class="face" width="31" height="26" aria-hidden="true"></canvas>
+        <h2>¡Caíste, pa!</h2>
+        <p>La lluvia de letras fue puro teatro.<br>El USB se hizo pasar por un teclado y abrió esta página.</p>
+        <p><strong>Si no sabés de dónde salió,<br>no lo enchufes.</strong></p>
+      </div>
+    </div>
+    <div class="glass"></div>
+  </div>
+  <div class="buttons">
+    <button class="btn btn-ghost" type="button" data-skip>Ver final</button>
+    <button class="btn" type="button" data-toggle>Pausar</button>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('usb-lluvia');
+  const find = s => root.querySelector(s);
+  const display = find('.display'), screen = find('.rain'), ctx = screen.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toggle = find('[data-toggle]'), skip = find('[data-skip]');
+  const finishAt = 13300;
+  let width, height, ratio, atlas, layers, textColor, ink, bright;
+  let time = 0, last = 0, paint = 0, phase = -1, active = true, paused = false, task = 0;
+  let seed = 113501;
+  const random = () => ((seed = Math.imul(seed,1664525) + 1013904223 >>> 0) / 4294967296);
+  const letters = '0123456789ABCDEFHJKNPRXYZabcdefgikmnprtuvxy+=/<>#%{}()@&$?:*░▒▘◇▚◊';
+  const cell = 42;
+  function sprites() {
+    atlas = document.createElement('canvas');
+    atlas.width = cell * letters.length;
+    atlas.height = cell * 3;
+    const c = atlas.getContext('2d');
+    c.textAlign='center'; c.textBaseline='middle';
+    c.font='bold 31px Consolas,monospace';
+    ['#04964c',bright,textColor].forEach((color,row) => {
+      c.fillStyle = color;
+      c.shadowBlur = [0,3,8][row]; c.shadowColor = bright;
+      for (let i=0;i<letters.length;i++) c.fillText(letters[i],(i+.5)*cell,(row+.5)*cell,cell*.83);
+    });
+  }
+  function resize() {
+    width=display.clientWidth; height=display.clientHeight;
+    if (!width || !height) return;
+    ratio=Math.min(2,window.devicePixelRatio||1,Math.sqrt(3700000/(width*height)));
+    screen.width=Math.round(width*ratio); screen.height=Math.round(height*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    const css=getComputedStyle(root);
+    ink=css.getPropertyValue('--tinta');bright=css.getPropertyValue('--fosforo');textColor=css.getPropertyValue('--claro');
+    sprites();
+    seed=94285;
+    const basis=Math.max(13,Math.min(24,Math.min(width,height)/32));
+    layers=[.61,1,1.39].map((mult,n) => {
+      const step=basis*mult, gap=step*[.93,.88,1.07][n];
+      const streams=[];
+      for(let x=0;x<width+gap;x+=gap) {
+        if(random()<[.13,.05,.47][n]) continue;
+        const length=8+Math.floor((14+random()*16)/mult);
+        const range=height+step*(length+5);
+        streams.push({x:x+random()*gap*.18, y:random()*range, step, length, range,
+          speed:(.55+random()*.84)*[.115,.217,.36][n]*Math.min(1.6,height/460),
+          opacity:[.32,.86,.72][n]*(.5+random()*.5), key:Math.floor(random()*2000)+23});
+      }
+      return streams;
+    });
+    draw(true);
+  }
+  function rain(ms) {
+    if (!layers) return;
+    ctx.globalAlpha=1; ctx.fillStyle=ink; ctx.fillRect(0,0,width,height);
+    const t=reduced?0:ms;
+    const drift=t+Math.max(0,t-5100)*.45+Math.max(0,t-8100)*.4-Math.max(0,t-9300)*1.45;
+    for (const streams of layers) for (const s of streams) {
+      const pos = ((s.y+drift*s.speed)%s.range)/s.step;
+      const head = Math.floor(pos);
+      const size=s.step*1.23;
+      const rowEnd=Math.min(s.length,head+1);
+      for(let i=Math.max(0,head-Math.floor(height/s.step)-1);i<rowEnd;i++) {
+        const row=head-i;
+        const key=Math.imul(row+23,s.key);
+        const tick=Math.floor(t/(78+(key%17)*22));
+        const index=((Math.imul(key^Math.imul(tick+27,311),2654435761)>>>16)%letters.length);
+        const level=i===0?2:(i<s.length*.48?1:0);
+        ctx.globalAlpha=Math.min(1,s.opacity*(1-i/s.length)*(.72+(key%19)/52)*(i===0?1.8:1));
+        ctx.drawImage(atlas,index*cell,level*cell,cell,cell,
+          Math.round(s.x-size*.2),Math.round(row*s.step-size*.17),size,size);
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  const glyphs=['0e11131519110e','040c040404040e','0e11010204081f','1e01010e01011e','02060a121f0202','1f10101e01011e','0e10101e11110e','1f010204080808','0e11110e11110e','0e11110f01010e'];
+  const numberCanvas=find('.digits'), num=numberCanvas.getContext('2d');
+  const fill=find('.meter i');
+  function counter(value,percent) {
+    num.clearRect(0,0,460,111);
+    const chars=String(value).padStart(4,'0');
+    for(let i=0;i<4;i++) {
+      const mask=glyphs[Number(chars[i])];
+      for(let y=0;y<7;y++){
+        const row=parseInt(mask.slice(2*y,2*y+2),16);
+        for (let x=0;x<5;x++) {
+          const on=row&(16>>x);
+          num.fillStyle=on?(y===0?textColor:bright):'#0b2617';
+          num.fillRect(29+i*108+x*16,y*16,14,14);
+        }
+      }
+    }
+    fill.style.transform='scaleX('+percent+')';
+  }
+  // Retrato de píxeles. El bigote y la sonrisa aparecen con el remate.
+  function portrait(cnv,t) {
+    const c=cnv.getContext('2d');
+    c.clearRect(0,0,31,26);
+    function rect(x,y,w,h,color=bright){c.fillStyle=color;c.fillRect(x,y,w,h)}
+    function pair(x,y,w,h,color){rect(x,y,w,h,color);rect(31-x-w,y,w,h,color)}
+    const dark='#021108';
+    rect(9,1,13,1);rect(6,2,18,2);rect(4,4,22,2);rect(3,6,25,5);
+    rect(4,11,23,6);rect(5,17,21,2);rect(7,19,17,3);rect(9,22,13,2);rect(12,24,7,1);
+    rect(14,0,9,1);rect(20,1,5,1);rect(22,2,5,1);rect(24,3,4,1);
+    pair(1,11,3,5);pair(2,16,2,1);rect(7,5,17,5,textColor);rect(9,4,11,1,textColor);
+    rect(21,4,2,1,dark);rect(23,5,1,1,dark);
+    rect(2,9,27,2,dark);pair(4,11,10,2,dark);pair(5,13,8,1,dark);
+    pair(5,10,2,1,textColor);pair(7,11,1,1,textColor);
+    const glint=Math.floor((t%2500)/90);
+    if(!reduced && glint<7) for(const x of [5,18]){rect(x+glint,12,1,1,bright);rect(x+1+glint,11,1,1,bright)}
+    rect(14,14,3,1,dark);pair(10,15,5,1,dark);pair(8,16,8,2,dark);
+    pair(6,17,5,2,dark);pair(5,16,2,2,dark);pair(4,15,2,2,dark);
+    rect(11,19,9,2,dark);rect(13,21,5,1,dark);rect(12,19,7,1,textColor);
+  }
+  const parts=[...root.querySelectorAll('[data-part]')];
+  const labels=['signal','signal','numbers','numbers','punchline','end'];
+  const title=find('.port');
+  function draw(force=false) {
+    const s=time<950?0:time<2700?1:time<5700?2:time<9150?3:time<finishAt?4:5;
+    const changed=s!==phase;
+    if(changed||force){
+      phase=s;
+      display.dataset.scene=String(s);
+      for (const part of parts) part.hidden=part.dataset.part!==labels[s];
+      if(s<2) title.style.opacity=s===0&&!reduced?'0':'1';
+      if(s===2 || s===3) {
+        find('[data-label]').textContent=s===2?'Chistes de papá':'4.096 chistes de papá';
+        find('[data-status]').textContent=s===2?'Contando chistes…':'Filtrando repetidos…';
+      }
+      if(s===5) {toggle.textContent='Volver a ver';skip.hidden=true}
+    }
+    if(!reduced||force||changed) rain(time);
+    if(s===1){
+      const msg='USB DETECTADO', open=reduced?msg.length:Math.floor((time-950)/53);
+      title.textContent=Array.from(msg,(v,i)=>i<open||v===' '?v:letters[Math.floor(time/60+i*19)%letters.length]).join('');
+    }
+    if(s===2 || s===3){
+      const u = Math.min(1,(time-(s===2?2700:5700))/(s===2?2250:3150));
+      const v=reduced?(s===2?1:0):s===2?1-(1-u)**2:(1-u)**2;
+      counter(Math.round(v*(s===2?4096:4093)+(s===2?0:3)),v);
+    }
+    if(s>3) portrait(find('[data-part="'+labels[s]+'"] .face'),time);
+  }
+  function frame(stamp){
+    task=0;
+    if(paused || !active || document.hidden || !root.isConnected) return;
+    if(last) time=Math.min(finishAt,time+Math.min(120,stamp-last));
+    last=stamp;
+    if(stamp-paint>=32 || time===finishAt) {paint=stamp;draw()}
+    if(time<finishAt) task=requestAnimationFrame(frame);
+  }
+  function schedule(){
+    cancelAnimationFrame(task);
+    last=0;
+    if(!paused && active && !document.hidden && time<finishAt) task=requestAnimationFrame(frame);
+  }
+  toggle.addEventListener('click',()=>{
+    if(time>=finishAt) {
+      time=0;paused=false;skip.hidden=false;
+      title.textContent='USB DETECTADO';
+      draw(true);
+    } else paused=!paused;
+    display.toggleAttribute('data-paused',paused);
+    toggle.textContent=paused?'Continuar':'Pausar';
+    schedule();
+  });
+  skip.addEventListener('click',()=>{
+    time=finishAt;paused=false;display.removeAttribute('data-paused');draw(true);schedule();
+    toggle.focus({preventScroll:true});
+  });
+  document.addEventListener('visibilitychange',schedule);
+  new ResizeObserver(resize).observe(display);
+  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;schedule()}).observe(display);
+  resize();schedule();
+})();
+</script>
+<!-- fin de la escena -->
+<noscript>¡Caíste, pa! El USB se hizo pasar por un teclado. Si no sabés de dónde salió, no lo enchufes.</noscript>
+</body>
+</html>
